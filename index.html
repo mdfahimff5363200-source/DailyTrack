@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d151c">
+  <meta name="description" content="DailyTrack — আয় ও খরচের সহজ হিসাব. A simple offline-first income & expense tracker.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DailyTrack">
+  <title>DailyTrack — Money Manager</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DailyTrack Home">
+        <span class="brand-mark">D</span>
+        <span><strong>DailyTrack</strong><small id="brand-subtitle">Your money, in control</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn" id="languageBtn" title="Change language">বাংলা</button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☼</button>
+        <button class="icon-btn" id="installBtn" hidden>Install</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow" id="todayLabel">YOUR FINANCIAL OVERVIEW</p>
+          <h1 id="greeting">Good evening</h1>
+          <p class="muted" id="dateText"></p>
+        </div>
+        <button class="primary-btn" id="addTopBtn"><span>＋</span> <span data-i18n="addTransaction">Add transaction</span></button>
+      </section>
+
+      <section class="summary-grid" aria-label="Account summary">
+        <article class="balance-card">
+          <div class="card-heading">
+            <span id="balanceLabel">Total balance</span>
+            <span class="balance-icon">৳</span>
+          </div>
+          <div class="balance-amount" id="balanceValue">৳0.00</div>
+          <div class="balance-foot"><span class="live-dot"></span><span id="balanceFoot">Updated just now</span></div>
+        </article>
+        <article class="stat-card income-card">
+          <div class="stat-top"><span data-i18n="income">Income</span><span class="stat-icon">↙</span></div>
+          <strong id="incomeValue">৳0.00</strong>
+          <small data-i18n="totalIncome">Total income</small>
+        </article>
+        <article class="stat-card expense-card">
+          <div class="stat-top"><span data-i18n="expense">Expense</span><span class="stat-icon">↗</span></div>
+          <strong id="expenseValue">৳0.00</strong>
+          <small data-i18n="totalExpense">Total expense</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="main-column">
+          <section class="panel quick-panel">
+            <div class="section-heading">
+              <div><p class="eyebrow" data-i18n="quickAction">QUICK ACTION</p><h2 data-i18n="manageMoney">Manage your money</h2></div>
+            </div>
+            <div class="quick-actions">
+              <button class="quick-btn income-quick" id="addIncomeBtn"><span class="quick-symbol">＋</span><span><b data-i18n="addIncome">Add income</b><small data-i18n="recordMoneyIn">Record money in</small></span></button>
+              <button class="quick-btn expense-quick" id="addExpenseBtn"><span class="quick-symbol">−</span><span><b data-i18n="addExpense">Add expense</b><small data-i18n="recordMoneyOut">Record money out</small></span></button>
+            </div>
+          </section>
+
+          <section class="panel transactions-panel">
+            <div class="section-heading transaction-heading">
+              <div><p class="eyebrow" data-i18n="activity">ACTIVITY</p><h2 data-i18n="recentTransactions">Recent transactions</h2></div>
+              <span class="count-pill" id="transactionCount">0</span>
+            </div>
+            <div class="filter-row">
+              <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search transactions..." data-placeholder="search"></label>
+              <select id="typeFilter" aria-label="Filter transactions">
+                <option value="ALL" data-i18n="allTypes">All types</option>
+                <option value="INCOME" data-i18n="income">Income</option>
+                <option value="EXPENSE" data-i18n="expense">Expense</option>
+              </select>
+            </div>
+            <div id="transactionList" class="transaction-list"></div>
+            <div id="emptyState" class="empty-state">
+              <div class="empty-art">↗</div>
+              <b data-i18n="nothingYet">Nothing here yet</b>
+              <p data-i18n="startByAdding">Start by adding your first income or expense.</p>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel insight-panel">
+            <div class="section-heading"><div><p class="eyebrow" data-i18n="insights">INSIGHTS</p><h2 data-i18n="spendingSnapshot">Spending snapshot</h2></div></div>
+            <div class="donut-wrap"><div class="donut" id="donut"><div class="donut-center"><strong id="expenseDonutValue">৳0</strong><small data-i18n="spent">spent</small></div></div></div>
+            <div class="legend-row"><span><i class="legend-dot income-dot"></i><span data-i18n="income">Income</span></span><b id="legendIncome">৳0</b></div>
+            <div class="legend-row"><span><i class="legend-dot expense-dot"></i><span data-i18n="expense">Expense</span></span><b id="legendExpense">৳0</b></div>
+            <p class="insight-note" id="insightNote">Add transactions to see your spending insights.</p>
+            <div class="cat-breakdown-wrap">
+              <p class="eyebrow" data-i18n="topCategories">TOP CATEGORIES</p>
+              <div class="cat-breakdown" id="catBreakdown"></div>
+              <p class="cat-empty" id="catEmpty" data-i18n="catEmpty">No expenses recorded yet.</p>
+            </div>
+          </section>
+
+          <section class="panel tools-panel">
+            <div class="section-heading"><div><p class="eyebrow" data-i18n="yourData">YOUR DATA</p><h2 data-i18n="backupTools">Backup tools</h2></div></div>
+            <button class="tool-btn" id="exportBtn"><span>⇩</span><span data-i18n="exportBackup">Export backup</span></button>
+            <button class="tool-btn" id="importBtn"><span>⇧</span><span data-i18n="restoreBackup">Restore backup</span></button>
+            <button class="tool-btn" id="printBtn"><span>▤</span><span data-i18n="printReport">Print / Save PDF</span></button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+          </section>
+        </aside>
+      </section>
+      <footer><span>DailyTrack</span><span data-i18n="offlineNote">Private by design · Data stays on this device</span></footer>
+    </main>
+  </div>
+
+  <dialog id="transactionDialog" class="transaction-dialog">
+    <form id="transactionForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow" id="dialogEyebrow">NEW TRANSACTION</p><h2 id="dialogTitle">Add income</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="editId">
+      <div class="type-switch">
+        <button type="button" class="type-option active" data-type="INCOME" id="incomeTypeBtn">＋ <span data-i18n="income">Income</span></button>
+        <button type="button" class="type-option" data-type="EXPENSE" id="expenseTypeBtn">− <span data-i18n="expense">Expense</span></button>
+      </div>
+      <label class="field-label" for="titleInput" data-i18n="transactionName">Transaction name</label>
+      <input class="field" id="titleInput" maxlength="60" placeholder="e.g. Salary, Groceries" required>
+      <label class="field-label" for="amountInput" data-i18n="amount">Amount (BDT)</label>
+      <div class="amount-field"><span>৳</span><input class="field" id="amountInput" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
+      <div class="two-fields">
+        <div><label class="field-label" for="categoryInput" data-i18n="category">Category</label><select class="field" id="categoryInput"></select></div>
+        <div><label class="field-label" for="dateInput" data-i18n="date">Date</label><input class="field" id="dateInput" type="date" required></div>
+      </div>
+      <label class="field-label" for="noteInput" data-i18n="noteOptional">Note (optional)</label>
+      <textarea class="field note-field" id="noteInput" rows="2" maxlength="160" placeholder="Add a note..."></textarea>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="primary-btn save-btn" type="submit" id="saveBtn" data-i18n="saveTransaction">Save transaction</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
