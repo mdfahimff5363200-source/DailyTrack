@@ -9,12 +9,13 @@
     "build": "vite build",
     "preview": "vite preview"
   },
-  "devDependencies": {
-    "vite": "^7.3.7",
-    "postcss": "^8.4.35"
-  },
   "dependencies": {
     "@capacitor/core": "latest",
     "@capacitor/android": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest",
+    "vite": "^7.3.7",
+    "postcss": "^8.4.35"
   }
 }
